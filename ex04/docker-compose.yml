@@ -1,0 +1,9 @@
+version: '3'
+services:
+  backend:
+    image: my-spring-boot-app:latest
+    ports:
+      - "127.0.0.1:8080:8080"
+
+# IP ngoài internet: ko truy cập được vì docker ko thực hiện bind port 8080 trên card mạng, do đó khi có request đến port này, request ko được gởi vào docker.
+# Dokcer bind thẳng port 8080 trên interface localhost, khi request truyền đến nginx, thực hiện proxy pass vào localhost, lúc này nginx cũng đang ở trên host nên gởi được đến docker

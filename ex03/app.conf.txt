@@ -1,0 +1,20 @@
+server {
+    listen 443 ssl;
+    server name secure.example.com;
+
+    ssl_certificate /etc/nginx/ssl/server.crt;
+    ssl_certificate_key /etc/nginx/ssl/server.key;
+
+    # Chống tấn công Clickjacking (chỉ cho phép nhúng iframe cùng domain)
+    add_header X-Frame-Options "SAMEORIGIN" always;
+
+    # Chống tấn công MIME-sniffing (ép trình duyệt tuân thủ Content-Type)
+    add_header X-Content-Type-Options "nosniff" always;
+
+    # Bắt buộc kết nối qua HTTPS trong 1 năm (31536000 giây) cho cả subdomain
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    location / {
+        proxy_pass http://localhost:8080;
+    }
+}

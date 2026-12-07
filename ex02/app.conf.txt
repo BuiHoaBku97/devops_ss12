@@ -1,0 +1,17 @@
+server {
+    listen 80;
+    server_name api.example.com;
+
+    location /api/export/ {
+        proxy_pass http://localhost:8080;
+        
+	# Timeout of make connection to upstream
+	proxy_connect_timeout 60s;
+
+	# Timeout of send request to upstream
+	proxy_send_timeout 60s;
+
+	# Timeout of waiting response from upstream
+	proxy_read_timeout 120s;
+    }
+}
